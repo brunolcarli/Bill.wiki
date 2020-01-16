@@ -21,7 +21,7 @@
 # Índice
 
 - **Projeto e Sistema**:
-    + [Arquitetura do serviço]()
+    + [Arquitetura do serviço](https://github.com/brunolcarli/Bill/wiki/Arquitetura)
     + [Modelos de dados]() `TO-DO`
     + [Tecnologias]()
 - **Requisições e endpoints de acesso**:
