@@ -23,7 +23,7 @@
 - **Projeto e Sistema**:
     + [Arquitetura do serviço](https://github.com/brunolcarli/Bill/wiki/Arquitetura)
     + [Modelos de dados](https://github.com/brunolcarli/Bill/wiki/Modelo-de-Dados)
-    + [Tecnologias]()
+    + [Tecnologias](https://github.com/brunolcarli/Bill/wiki/Tecnologias)
 - **Requisições e endpoints de acesso**:
     + [Descrição]() `TO-DO`
     + [Queries]() `TO-DO`
