@@ -20,15 +20,15 @@ As queries atualmente disponíveis para consulta na API são:
 - [leaders](#leaders)
 - [scores](#scores)
 - [battles](#battles)
-- [badges](#badges)
+
 
 <!-- ############################################################################# -->
 <!--                                 Leagues                                
 <!-- ############################################################################# -->
 
-## league
+## leagues
 
-A query **league** retorna todas as ligas que foram registradas na API. A Liga possui dados de início e fim da liga assim como disponibiliza informações dos treinadores que estão registrados como competidores, os líderes de ginásio, elite four, campeão e o vencedor da liga (no caso de ligas ja encerradas).
+A query **leagues** retorna todas as ligas que foram registradas na API. A Liga possui dados de início e fim da liga assim como disponibiliza informações dos treinadores que estão registrados como competidores, os líderes de ginásio, elite four, campeão e o vencedor da liga (no caso de ligas ja encerradas).
 
 **Filtros**:
 -`TODO`
@@ -166,7 +166,7 @@ Os objetos aninhados `gymLeaders`, `eliteFour`, `champion`, `competitors` e `win
 <!--                                 Trainers                                
 <!-- ############################################################################# -->
 
-## trainer
+## trainers
 
 A query **trainers** retorna todos os treinadores que foram registrados na API. O treinador apresenta dados de desempenho (como número de batalhas disputadas, ligas que participou, total de insignias conquistadas, porcentagens de vitórias e derrotas), seus placares referentes à ligas em que este tenha participado, contendo as batalhas e especificação das insígnias conquistadas em determinada liga.
 
