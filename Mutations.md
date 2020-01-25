@@ -317,7 +317,7 @@ Registra um líder cadastrado no sistema em uma liga cadastrada no sistema.
     + Tipo: `ID`
     + Obrigatório: `True`
     + Descrição:
-        - ID do líder a ser registrado. O ID é retornado ao [criar um Líder](#createleader) ou consultar os líderes cadastrados.
+        - ID do líder a ser registrado. O ID é retornado ao [criar um Líder](#createLeader) ou consultar os líderes cadastrados.
 
 - `league`:
     + Tipo: `ID`
@@ -359,14 +359,197 @@ A resposta retorna uma `String` informando que o líder foi cadastrado na liga f
 <!--                                 Battle Register
 <!-- ############################################################################# -->
 
+## battleRegister
+
+Registra uma batalha entre um treinador e um líder de uma mesma liga em que ambos sejam participantes.
+
+**Inputs**:
+
+- `league`:
+    + Tipo: `ID`
+    + Obrigatório: `True`
+    + Descrição:
+        - ID da liga a qual a batalha é referente. O ID é retornado ao [criar uma liga](#createLeague) ou consultar as ligas cadastradas.
+
+- `trainerName`:
+    + Tipo: `String`
+    + Obrigatório: `True`
+    + Descrição:
+        - Nome do treinador que batalhou. O nome deve ser exatamente o nome de cadastro do Treinador.
+
+- `leaderName`:
+    + Tipo: `String`
+    + Obrigatório: `True`
+    + Descrição:
+        - Nome do líder que batalhou. O nome deve ser exatamente igual ao nome de cadastro do líder.
+
+- `winnerName`:
+    + Tipo: `String`
+    + Obrigatório: `True`
+    + Descrição:
+        - Nome do vencedor da batalha. O nome deve ser o mesmo nome de um dentre os batalhantes fornecidos no input desta requisição.
+
+Exemplo de requisição:
+
+```js
+mutation{
+  battleRegister(input:{
+    league:"TGVhZ3VlVHlwZToy"
+    trainerName: "Red"
+    leaderName: "Lance"
+    winnerName: "Red"
+  }){
+    battle{
+      id
+      battleDatetime
+      winner
+    }
+  }
+}
+```
+
+Exemplo de resposta:
+
+```json
+{
+  "data": {
+    "battleRegister": {
+      "battle": {
+        "id": "QmF0dGxlVHlwZTox",
+        "battleDatetime": "2020-01-25T03:57:58.298080+00:00",
+        "winner": "Red"
+      }
+    }
+  }
+}
+```
+
+### Detalhes adicionais
+
+O registro da batalha automaticamente inclui a data e hora da batalha. Este valor pode ser utilizado para identificar os treinadores que ficaram de molho caso percam uma batalha para o líder.
 
 
 <!-- ############################################################################# -->
 <!--                                 Auto create Badges                                
 <!-- ############################################################################# -->
 
+## autoCreateBadges
+
+Cria automaticamente todas as possíveis insígnias, sendo representadas pelos tipos de Pokémon. Esta mutation pode ser enviada ao iniciar a API pela primeira vez.
+
+**Inputs**:
+- Não há.
+
+Exemplo de requisição:
+
+```js
+mutation{
+  autoCreateBadges(input:{}){
+    response
+  }
+}
+```
+
+Exemplo de resposta:
+
+```json
+{
+  "data": {
+    "autoCreateBadges": {
+      "response": [
+        "Normal",
+        "Fire",
+        "Water",
+        "Grass",
+        "Electric",
+        "Ice",
+        "Fighting",
+        "Poison",
+        "Ground",
+        "Flying",
+        "Psychic",
+        "Bug",
+        "Rock",
+        "Ghost",
+        "Dark",
+        "Dragon",
+        "Steel",
+        "Fairy"
+      ]
+    }
+  }
+}
+```
+
+### Detalhes adicionais:
+
+Caso as insígnias ja tenham sido registradas e esta mutation ocorra, um set vazio será retornado:
+
+```json
+{
+  "data": {
+    "autoCreateBadges": {
+      "response": []
+    }
+  }
+}
+```
 
 
 <!-- ############################################################################# -->
 <!--                                 Add Badge to trainer                                
 <!-- ############################################################################# -->
+
+## addBadgeToTrainer
+
+Adiciona uma insígnia à um treinador.
+
+**Inputs**:
+
+- `league`:
+    + trainerName: `String`
+    + Obrigatório: `True`
+    + Descrição:
+        - Nome do treinador que receberá a insígnia.
+
+- `badge`:
+    + Tipo: `String`
+    + Obrigatório: `True`
+    + Descrição:
+        - Nome da insígnia a ser entregue ao treinador.
+
+- `league`:
+    + Tipo: `ID`
+    + Obrigatório: `True`
+    + Descrição:
+        - ID da liga a qual o direito de recebimento da insígnia é referente. O ID é retornado ao [criar uma liga](#createLeague) ou consultar as ligas cadastradas.
+
+Exemplo de requisição:
+
+```js
+mutation{
+  addBadgeToTrainer(input:{
+    trainerName: "Red"
+    badge: "Dragon"
+    league: "TGVhZ3VlVHlwZToy"
+  }){
+    response
+  }
+}
+```
+
+Exemplo de resposta:
+
+```json
+{
+  "data": {
+    "addBadgeToTrainer": {
+      "response": "Red received Dragon badge!"
+    }
+  }
+}
+```
+
+### Detalhes adicionais
+
+A resposta da requisição devolve uma `String` informando que o treinador recebeu a insígnia!
