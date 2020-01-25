@@ -27,7 +27,7 @@
 - **Requisições e endpoints de acesso**:
     + [Descrição]() `TO-DO`
     + [Queries]() `TO-DO`
-    + [Mutations](https://github.com/brunolcarli/Bill/wiki/Mutations#addBadgeToTrainer)
+    + [Mutations](https://github.com/brunolcarli/Bill/wiki/Mutation)
 - **Tutoriais**:
     + [Noob Guide]() `TO-DO`
 
