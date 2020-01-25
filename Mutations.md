@@ -307,7 +307,53 @@ A resposta retorna uma `String` informando que o treinador foi cadastrado na lig
 <!--                                 Leader Register                                
 <!-- ############################################################################# -->
 
+## leaderRegistration
 
+Registra um líder cadastrado no sistema em uma liga cadastrada no sistema.
+
+**Inputs**:
+
+- `leader`:
+    + Tipo: `ID`
+    + Obrigatório: `True`
+    + Descrição:
+        - ID do líder a ser registrado. O ID é retornado ao [criar um Líder](#createleader) ou consultar os líderes cadastrados.
+
+- `league`:
+    + Tipo: `ID`
+    + Obrigatório: `True`
+    + Descrição:
+        - ID da liga em que o líder será registrado como participante. O ID é retornado ao [criar uma Liga](#createLeague) ou consultar as ligas cadastradas.
+
+
+Exemplo de requisição:
+
+```js
+mutation{
+  leaderRegistration(input:{
+    league: "TGVhZ3VlVHlwZToy"
+    leader: "TGVhZGVyVHlwZToy"
+  }){
+    response
+  }
+}
+```
+
+Exemplo de resposta:
+
+```json
+{
+  "data": {
+    "leaderRegistration": {
+      "response": "The leader Lance has been registered at league Liga 2020"
+    }
+  }
+}
+```
+
+### Detalhes adicionais
+
+A resposta retorna uma `String` informando que o líder foi cadastrado na liga fornecida. O líder é automaticamente associado à linha da tabela **League** a qual seu papel foi designado. Isto é, se o `role` do líder é GYM_LEADER ele será associado aos `gymleaders` da liga.
 
 <!-- ############################################################################# -->
 <!--                                 Battle Register
