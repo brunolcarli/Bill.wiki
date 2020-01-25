@@ -171,9 +171,84 @@ Ao criar um novo Treinador, sua data de registro será a data e hora de criaçã
 <!--                                 Create Leader                                
 <!-- ############################################################################# -->
 
+## createLeader
+
+Cria um novo objeto do tipo **Líder**, sendo **Líder** uma abstração genérica que poderá representar um **Líder de Ginásio**, um membro da **Elite 4** ou o **Campeão da Liga**.
+
+**Inputs**:
+
+- `name`:
+    + Tipo: `String`
+    + Obrigatório: `True`
+    + Descrição:
+        - Referente ao nome do jogador, treinador, usuário que representará o líder
+
+- `pokemonType`:
+    + Tipo: `Enum`
+        - Opções: [NORMAL, FIRE, WATER, GRASS, ELECTRIC, ICE, FIGHTING, POISON, GROUND, FLYING, PSYCHIC, BUG, ROCK, GHOST, DARK, DRAGON, STEEL, FAIRY, ALL]
+    + Obrigatório: `True`
+    + Descrição:
+        - Referente ao tipo de Pokémon utilizado pelo Líder. É muito comum que o líder utilize apenas um tipo de Pokémon. O tipo `ALL` indica que o Líder poderá estar utilizando todos os tipos de Pokémon, é muito o Campeão da Liga utilizar todos os tipos de Pokémon.
+
+- `role`:
+    + Tipo: `Enum`
+        - Opções: [GYM_LEADER, ELITE_FOUR, CHAMPION]
+    + Obrigatório: `True`
+    + Descrição:
+        - Referente ao papel desempenhado pelo Líder na liga, podendo ser um dentre os possíveis papéis, desde que respeito o modelo da liga. É muito comum que as ligas possuam pelo menos 8 líderes de ginásio, 4 elite fours e 1 campeão, mas esta não é uma regra escrita em tábuas de pedra, podendo ser flexibilizado de acordo com as regras estabelecidas pelos organizadores de uma determinada liga.
 
 
+Exemplo de requisição:
 
+```js
+mutation{
+  createLeader(input:{
+    name: "Lance"
+    pokemonType: DRAGON
+    role: ELITE_FOUR
+  }){
+    leader{
+      id
+      name
+      role
+      pokemonType
+      joinDate
+      battleCounter
+      winPercentage
+      loosePercentage
+    }
+  }
+}
+```
+
+Exemplo de resposta:
+
+```json
+{
+  "data": {
+    "createLeader": {
+      "leader": {
+        "id": "TGVhZGVyVHlwZToy",
+        "name": "Lance",
+        "role": "ELITE_FOUR",
+        "pokemonType": "DRAGON",
+        "joinDate": "2020-01-25T03:22:05.004096+00:00",
+        "battleCounter": 0,
+        "winPercentage": 0,
+        "loosePercentage": 0
+      }
+    }
+  }
+}
+```
+
+### Detalhes adicionais:
+
+Pelo fato de que o modelo de Líder herda de Treinador (Líderes também são treinadores ora), este possui os mesmo atributos que demonstram seus indicadores de desempenho, como:
+
+- `battleCounter` : Valor que representa o número total de batalhas disputadas pelo líder;
+- `winPercentage`: Número real indicando a porcentagem de vitórias do líder;
+- `loosePercentage`: Número real indicando a porcentagem de derrotas do líder;
 
 
 <!-- ############################################################################# -->
