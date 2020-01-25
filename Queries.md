@@ -97,26 +97,6 @@ Exemplo de resposta:
         {
           "node": {
             "id": "TGVhZ3VlVHlwZTox",
-            "reference": "Liga teste A",
-            "startDate": null,
-            "endDate": null,
-            "description": "Teste de desenvovlimento",
-            "gymLeaders": {
-              "edges": []
-            },
-            "eliteFour": {
-              "edges": []
-            },
-            "champion": null,
-            "competitors": {
-              "edges": []
-            },
-            "winner": null
-          }
-        },
-        {
-          "node": {
-            "id": "TGVhZ3VlVHlwZToy",
             "reference": "Liga 2020",
             "startDate": "2020-03-01",
             "endDate": "2020-12-01",
@@ -142,7 +122,7 @@ Exemplo de resposta:
                   "node": {
                     "id": "VHJhaW5lclR5cGU6MQ==",
                     "name": "Red",
-                    "joinDate": "2020-01-25T03:10:48.106627+00:00"
+                    "joinDate": "2020-01-25T18:56:14.313719+00:00"
                   }
                 }
               ]
@@ -238,7 +218,7 @@ Exemplo re resposta:
           "node": {
             "id": "VHJhaW5lclR5cGU6MQ==",
             "name": "Red",
-            "joinDate": "2020-01-25T03:10:48.106627+00:00",
+            "joinDate": "2020-01-25T18:56:14.313719+00:00",
             "battleCounter": 1,
             "badgeCounter": 1,
             "leaguesCounter": 1,
@@ -248,7 +228,7 @@ Exemplo re resposta:
               "edges": [
                 {
                   "node": {
-                    "id": "TGVhZ3VlVHlwZToy",
+                    "id": "TGVhZ3VlVHlwZTox",
                     "reference": "Liga 2020"
                   }
                 }
@@ -265,7 +245,18 @@ Exemplo re resposta:
                     "wins": 1,
                     "losses": 0,
                     "battles": {
-                      "edges": []
+                      "edges": [
+                        {
+                          "node": {
+                            "id": "QmF0dGxlVHlwZTox",
+                            "battleDatetime": "2020-01-25T18:58:23.665794+00:00",
+                            "leader": {
+                              "name": "Lance"
+                            },
+                            "winner": "Red"
+                          }
+                        }
+                      ]
                     },
                     "badges": [
                       "Dragon"
@@ -280,7 +271,7 @@ Exemplo re resposta:
           "node": {
             "id": "VHJhaW5lclR5cGU6Mg==",
             "name": "Lance",
-            "joinDate": "2020-01-25T03:22:05.004096+00:00",
+            "joinDate": "2020-01-25T18:56:29.410193+00:00",
             "battleCounter": 1,
             "badgeCounter": 0,
             "leaguesCounter": 0,
