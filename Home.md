@@ -27,7 +27,7 @@
 - **Requisições e endpoints de acesso**:
     + [Descrição]() `TO-DO`
     + [Queries]() `TO-DO`
-    + [Mutations]() `TO-DO`
+    + [Mutations](https://github.com/brunolcarli/Bill/wiki/Mutations#addBadgeToTrainer)
 - **Tutoriais**:
     + [Noob Guide]() `TO-DO`
 
@@ -41,5 +41,6 @@
 | Data | Versão | Descrição | Autor |
 |------------|--------|------------------------------------------------------------------------------------------------|----------------|
 | 16/01/2020 | 0.0 | <ul><li>Cria  Estrutura da Wiki;</li></ul> | Bruno L. Carli |
+| 25/01/2020 | 0.1 | <ul><li>Adiciona página de exemplos de mutations;</li></ul> | Bruno L. Carli |
 
 
