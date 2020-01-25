@@ -255,8 +255,53 @@ Pelo fato de que o modelo de Líder herda de Treinador (Líderes também são tr
 <!--                                 League Register                              
 <!-- ############################################################################# -->
 
+## leagueRegistration
+
+Registra um treinador cadastrado no sistema em uma liga cadastrada no sistema.
+
+**Inputs**:
+
+- `trainer`:
+    + Tipo: `ID`
+    + Obrigatório: `True`
+    + Descrição:
+        - ID do treinador a ser registrado. O ID é retornado ao [criar um Treinador](#createTrainer) ou consultar os treinadores cadastrados.
+
+- `league`:
+    + Tipo: `ID`
+    + Obrigatório: `True`
+    + Descrição:
+        - ID da liga em que o treinador será registrado como participante. O ID é retornado ao [criar uma Liga](#createLeague) ou consultar as ligas cadastradas.
 
 
+Exemplo de requisição:
+
+```js
+mutation{
+  leagueRegistration(input:{
+    trainer: "VHJhaW5lclR5cGU6MQ=="
+    league: "TGVhZ3VlVHlwZToy"
+  }){
+    registration
+  }
+}
+```
+
+Exemplo de resposta:
+
+```json
+{
+  "data": {
+    "leagueRegistration": {
+      "registration": "Red registration at Liga 2020 complete!"
+    }
+  }
+}
+```
+
+### Detalhes adicionais
+
+A resposta retorna uma `String` informando que o treinador foi cadastrado na liga fornecida.
 
 <!-- ############################################################################# -->
 <!--                                 Leader Register                                
