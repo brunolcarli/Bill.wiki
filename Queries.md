@@ -31,7 +31,13 @@ As queries atualmente disponíveis para consulta na API são:
 A query **leagues** retorna todas as ligas que foram registradas na API. A Liga possui dados de início e fim da liga assim como disponibiliza informações dos treinadores que estão registrados como competidores, os líderes de ginásio, elite four, campeão e o vencedor da liga (no caso de ligas ja encerradas).
 
 **Filtros**:
--`TODO`
+- `id`:
+    + Tipo: `ID` (`string`)
+    + Descrição: Filtra ligas pelo ID base64 da liga
+
+- `reference_Icontains`:
+    + Tipo: `String`
+    + Descrição: Filtra as ligas que possuem o valor fornecido em seu campo `reference`
 
 Exemplo de requisição:
 
@@ -136,6 +142,20 @@ Exemplo de resposta:
 }
 ```
 
+Exemplo de consulta utilizando filtro por referência:
+
+```js
+query leagues{
+  leagues(reference_Icontains: "League A"){
+    edges{
+      node{
+        reference
+      }
+    }
+  }
+}
+```
+
 ### Detalhes adicionais:
 
 Os objetos aninhados `gymLeaders`, `eliteFour`, `champion`, `competitors` e `winner` pode retornar todos os campos disponíveis dos objetos [trainer](#trainer) e [leader](#leader), os campos do exemplo acima foram resumidos para fins de exemplificação.
@@ -151,7 +171,47 @@ Os objetos aninhados `gymLeaders`, `eliteFour`, `champion`, `competitors` e `win
 A query **trainers** retorna todos os treinadores que foram registrados na API. O treinador apresenta dados de desempenho (como número de batalhas disputadas, ligas que participou, total de insignias conquistadas, porcentagens de vitórias e derrotas), seus placares referentes à ligas em que este tenha participado, contendo as batalhas e especificação das insígnias conquistadas em determinada liga.
 
 **Filtros**:
-- `TODO`
+
+- `id`:
+    + Tipo: `ID` (`string`)
+    + Descrição: Filtra treinadores pelo ID base64 do treinador
+
+- `name_Icontains`:
+    + Tipo: `String`
+    + Descrição: Filtra treinadores que contenham o valor solicitado no campo `name`
+
+- `battleCounter_Gte`:
+    + Tipo: `Int`
+    + Descrição: Filtra treinadores cujo total de batalhas seja maior ou igual ao valor fornecido
+
+- `battleCounter_Lte`:
+    + Tipo: `Int`
+    + Descrição: Filtra treinadores cujo total de batalhas seja menor ou igual ao valor fornecido
+
+- `badgeCounter_Gte`:
+    + Tipo: `Int`
+    + Descrição: Filtra treinadores cujo total de insígnias seja maior ou igual ao valor fornecido
+
+- `badgeCounter_Lte`:
+    + Tipo: `Int`
+    + Descrição: Filtra treinadores cujo total de insígnias seja menor ou igual ao valor fornecido
+
+- `leaguesCounter_Gte`:
+    + Tipo: `Int`
+    + Descrição: Filtra treinadores cujo total de ligas participadas seja maior ou igual ao valor fornecido
+
+- `leaguesCounter_Lte`:
+    + Tipo: `Int`
+    + Descrição: Filtra treinadores cujo total de ligas participadas seja menor ou igual ao valor fornecido
+
+- `winPercentage_Gte`:
+    + Tipo: `Float`
+    + Descrição: Filtra treinadores cujo percentual de vitórias seja maior ou igual ao valor fornecido
+
+- `loosePercentage_Lte`:
+    + Tipo: `Float`
+    + Descrição: Filtra treinadores cujo percentual de derrotas seja menor ou igual ao valor fornecido
+
 
 Exemplo de requisição:
 
@@ -291,6 +351,24 @@ Exemplo re resposta:
 }
 ```
 
+Exemplo de filtro: Retorna treinadores que fizeram entre 1 e 10 batalhas ao todo
+
+```js
+query trainers{
+  trainers(
+    battleCounter_Lte: 10
+    battleCounter_Gte: 1
+  ){
+    edges{
+      node {
+        name
+        battleCounter
+      }
+    }
+  }
+}
+```
+
 <!-- ############################################################################# -->
 <!--                                 Leaders                                
 <!-- ############################################################################# -->
@@ -300,7 +378,31 @@ Exemplo re resposta:
 A query **leaders** retorna todos os líderes registrados na API. O líder é um objeto que, em termos de programação, herda do objeto **Trainer**, logo, o mesmo possui os mesmos atributos, além de atributos específicos como o `role` que informa o papel do líder na liga (Líder de Ginásio, membro da Elite dos quatro ou Campeão da liga) e o `pokemonType` que indica qual tipo de Pokémon o líder utiliza.
 
 **Filtros**:
-- `TODO`
+
+- `id`:
+    + Tipo: `ID` (`string`)
+    + Descrição: Filtra líderes pelo ID base64 do líder
+
+- `name_Icontains`:
+    + Tipo: `String`
+    + Descrição: Filtra líderes que contenham o valor solicitado no campo `name`
+
+- `battleCounter_Gte`:
+    + Tipo: `Int`
+    + Descrição: Filtra líderes cujo total de batalhas seja maior ou igual ao valor fornecido
+
+- `battleCounter_Lte`:
+    + Tipo: `Int`
+    + Descrição: Filtra líderes cujo total de batalhas seja menor ou igual ao valor fornecido
+
+- `winPercentage_Gte`:
+    + Tipo: `Float`
+    + Descrição: Filtra líderes cujo percentual de vitórias seja maior ou igual ao valor fornecido
+
+- `loosePercentage_Lte`:
+    + Tipo: `Float`
+    + Descrição: Filtra líderes cujo percentual de derrotas seja menor ou igual ao valor fornecido
+
 
 Exemplo de requisição:
 
@@ -348,6 +450,24 @@ Exemplo de resposta:
 }
 ```
 
+Exemplo de filtro: Líderes cujo percentual de vitórias seja maior ou igual a 75%
+
+```js
+query leaders{
+  leaders(winPercentage_Gte: 75){
+    edges{
+      node{
+        id
+        name
+        role
+        pokemonType
+        winPercentage
+      }
+    }
+  }
+}
+```
+
 
 <!-- ############################################################################# -->
 <!--                                 Scores                                
@@ -358,7 +478,14 @@ Exemplo de resposta:
 A query **scores** retorna todos os placares que foram criados na API. Um placar é criado ao registrar um treinador em uma liga. Quando um treinador é registrado em determinada liga, automaticamente é criado um placar que relaciona ambos. O placar contém dados de vitórias e derrotas do treinador em determinada liga, as insígnias conquistadas em determinada liga e as batalhas disputadas em determinada liga.
 
 **Filtros**:
-`TODO`
+
+- `trainer_Id_In`:
+    + Tipo: `List` of `ID`s
+    + Descrição: Filtra os scores que contenham os treinadores fornecidos
+
+- `league_Id_In`:
+   + Tipo: `List` of `ID`s
+   + Descrição: Filtra os scores que pertençam às ligas fornecidas
 
 Exemplo de requisição:
 
@@ -448,6 +575,28 @@ Exemplo de resposta:
 }
 ```
 
+Exemplo de filtro: Filtra somente os scores do treinador fornecido
+
+```js
+query scores{
+  scores(trainer_Id_In: ["VHJhaW5lclR5cGU6MQ=="]){
+    edges{
+      node{
+        id
+        league{
+          reference
+        }
+        trainer{
+          name
+        }
+        wins
+        losses
+      }
+    }
+  }
+}
+```
+
 <!-- ############################################################################# -->
 <!--                                 Battles                                
 <!-- ############################################################################# -->
@@ -457,7 +606,15 @@ Exemplo de resposta:
 A query **battles** retorna todas as batalhas que foram registradas na API. A batalha contém a data e hora de registro da batalha, o nome do vencedor da batalha, o treinador que disputou a batalha e o líder contra quem o treinador batalhou.
 
 **Filtros**:
-- `TODO`
+
+- `trainer_Id_In`:
+    + Tipo: `List` of `ID`s
+    + Descrição: Filtra as batalhas que contenham os treinadores fornecidos
+
+- `leader_Id_In`:
+   + Tipo: `List` of `ID`s
+   + Descrição: Filtra as batalhas que contenham os líderes fornecidos
+
 
 Exemplo de requisição:
 
@@ -510,6 +667,25 @@ Exemplo de resposta:
           }
         }
       ]
+    }
+  }
+}
+```
+
+Exemplo de filtro: Batalhas de um líder específico
+
+```js
+query battles{
+  battles(leader_Id_In: ["TGVhZGVyVHlwZToy"]) {
+    edges {
+      node {
+        id
+        winner
+        trainer {
+          id
+          name
+        }
+      }
     }
   }
 }
