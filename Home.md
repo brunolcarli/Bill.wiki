@@ -42,6 +42,7 @@
 |------------|--------|------------------------------------------------------------------------------------------------|----------------|
 | 16/01/2020 | 0.0 | <ul><li>Cria  Estrutura da Wiki;</li></ul> | Bruno L. Carli |
 | 25/01/2020 | 0.1 | <ul><li>Adiciona página de exemplos de mutations;</li><li>Adiciona página de exemplos de queries.</li></ul> | Bruno L. Carli |
+| 26/01/2020 | 0.2 | <ul><li>Inclui especificação dos filtros na página de queries;</li></ul> | Bruno L. Carli |
 
 
 
