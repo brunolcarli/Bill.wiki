@@ -221,6 +221,11 @@ query{
     edges{
       node{
         id
+        lv
+        exp
+        nextLv
+        fc
+        sdId
         name
         joinDate
         battleCounter
@@ -277,13 +282,18 @@ Exemplo re resposta:
         {
           "node": {
             "id": "VHJhaW5lclR5cGU6MQ==",
+            "lv": 7,
+            "exp": 217,
+            "nextLv": 275,
+            "fc": null,
+            "sdId": null,
             "name": "Red",
             "joinDate": "2020-01-25T18:56:14.313719+00:00",
-            "battleCounter": 1,
+            "battleCounter": 8,
             "badgeCounter": 1,
             "leaguesCounter": 1,
-            "winPercentage": 100,
-            "loosePercentage": 0,
+            "winPercentage": 50,
+            "loosePercentage": 50,
             "leagues": {
               "edges": [
                 {
@@ -302,14 +312,84 @@ Exemplo re resposta:
                     "league": {
                       "reference": "Liga 2020"
                     },
-                    "wins": 1,
-                    "losses": 0,
+                    "wins": 4,
+                    "losses": 4,
                     "battles": {
                       "edges": [
                         {
                           "node": {
                             "id": "QmF0dGxlVHlwZTox",
                             "battleDatetime": "2020-01-25T18:58:23.665794+00:00",
+                            "leader": {
+                              "name": "Lance"
+                            },
+                            "winner": "Red"
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "QmF0dGxlVHlwZTo1",
+                            "battleDatetime": "2020-01-30T01:00:30.305715+00:00",
+                            "leader": {
+                              "name": "Lance"
+                            },
+                            "winner": "Lance"
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "QmF0dGxlVHlwZTo2",
+                            "battleDatetime": "2020-01-30T01:00:51.209543+00:00",
+                            "leader": {
+                              "name": "Lance"
+                            },
+                            "winner": "Red"
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "QmF0dGxlVHlwZTo3",
+                            "battleDatetime": "2020-01-30T01:01:43.122074+00:00",
+                            "leader": {
+                              "name": "Lance"
+                            },
+                            "winner": "Lance"
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "QmF0dGxlVHlwZTo4",
+                            "battleDatetime": "2020-01-30T01:01:51.745942+00:00",
+                            "leader": {
+                              "name": "Lance"
+                            },
+                            "winner": "Lance"
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "QmF0dGxlVHlwZTo5",
+                            "battleDatetime": "2020-01-30T01:01:58.764400+00:00",
+                            "leader": {
+                              "name": "Lance"
+                            },
+                            "winner": "Lance"
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "QmF0dGxlVHlwZToxMA==",
+                            "battleDatetime": "2020-01-30T01:02:09.386250+00:00",
+                            "leader": {
+                              "name": "Lance"
+                            },
+                            "winner": "Red"
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "QmF0dGxlVHlwZToxMQ==",
+                            "battleDatetime": "2020-01-30T01:02:11.996209+00:00",
                             "leader": {
                               "name": "Lance"
                             },
@@ -330,18 +410,99 @@ Exemplo re resposta:
         {
           "node": {
             "id": "VHJhaW5lclR5cGU6Mg==",
+            "lv": 7,
+            "exp": 176,
+            "nextLv": 275,
+            "fc": null,
+            "sdId": null,
             "name": "Lance",
             "joinDate": "2020-01-25T18:56:29.410193+00:00",
-            "battleCounter": 1,
+            "battleCounter": 11,
             "badgeCounter": 0,
             "leaguesCounter": 0,
-            "winPercentage": 0,
-            "loosePercentage": 100,
+            "winPercentage": 54.54545454545454,
+            "loosePercentage": 45.45454545454545,
             "leagues": {
               "edges": []
             },
             "scores": {
               "edges": []
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "VHJhaW5lclR5cGU6Mw==",
+            "lv": 1,
+            "exp": 0,
+            "nextLv": 5,
+            "fc": null,
+            "sdId": null,
+            "name": "Green",
+            "joinDate": "2020-01-28T23:40:57.085786+00:00",
+            "battleCounter": 3,
+            "badgeCounter": 0,
+            "leaguesCounter": 1,
+            "winPercentage": 33.33333333333333,
+            "loosePercentage": 66.66666666666666,
+            "leagues": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "TGVhZ3VlVHlwZTox",
+                    "reference": "Liga 2020"
+                  }
+                }
+              ]
+            },
+            "scores": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "U2NvcmVUeXBlOjI=",
+                    "league": {
+                      "reference": "Liga 2020"
+                    },
+                    "wins": 1,
+                    "losses": 2,
+                    "battles": {
+                      "edges": [
+                        {
+                          "node": {
+                            "id": "QmF0dGxlVHlwZToy",
+                            "battleDatetime": "2020-01-28T23:44:41.680942+00:00",
+                            "leader": {
+                              "name": "Lance"
+                            },
+                            "winner": "Lance"
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "QmF0dGxlVHlwZToz",
+                            "battleDatetime": "2020-01-28T23:44:45.815938+00:00",
+                            "leader": {
+                              "name": "Lance"
+                            },
+                            "winner": "Lance"
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "QmF0dGxlVHlwZTo0",
+                            "battleDatetime": "2020-01-28T23:44:52.758992+00:00",
+                            "leader": {
+                              "name": "Lance"
+                            },
+                            "winner": "Green"
+                          }
+                        }
+                      ]
+                    },
+                    "badges": []
+                  }
+                }
+              ]
             }
           }
         }
