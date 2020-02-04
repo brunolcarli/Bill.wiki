@@ -108,21 +108,22 @@ Cria um novo objeto do tipo **Treinador**.
 
 **Inputs**:
 
-- `name`:
+- `discordId`:
     + Tipo: `String`
     + Obrigatório: `True`
     + Descrição:
-        - Referente ao nome do jogador, treinador, usuário...
+        - Referente ao id discord do jogador
 
 Exemplo de requisição:
 
 ```js
 mutation{
   createTrainer(input:{
-    name: "Red"
+    discordId: "@Fulano"
   }){
     trainer{
       id
+      discordId
       name
       joinDate
       battleCounter
@@ -143,7 +144,8 @@ Exemplo de resposta:
     "createTrainer": {
       "trainer": {
         "id": "VHJhaW5lclR5cGU6MQ==",
-        "name": "Red",
+        "discordId": "@Fulano"
+        "name": null,
         "joinDate": "2020-01-25T03:10:48.106627+00:00",
         "battleCounter": 0,
         "badgeCounter": 0,
