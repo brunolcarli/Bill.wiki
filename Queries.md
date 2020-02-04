@@ -212,6 +212,10 @@ A query **trainers** retorna todos os treinadores que foram registrados na API. 
     + Tipo: `Float`
     + Descrição: Filtra treinadores cujo percentual de derrotas seja menor ou igual ao valor fornecido
 
+- `discordId`:
+    + Tipo: `String`
+    + Descrição: Filtra treinadores pelo id do discord
+
 
 Exemplo de requisição:
 
