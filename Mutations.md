@@ -19,7 +19,6 @@ As seguintes mutations estão atualmente disponíveis no serviço:
 - [createTrainer](#createTrainer)
 - [createLeader](#createLeader)
 - [leagueRegistration](#leagueRegistration)
-- [leaderRegistration](#leaderRegistration)
 - [battleRegistration](#battleRegistration)
 - [autoCreateBadges](#autoCreateBadges)
 - [addBadgeToTrainer](#addBadgeToTrainer)
@@ -179,11 +178,11 @@ Cria um novo objeto do tipo **Líder**, sendo **Líder** uma abstração genéri
 
 **Inputs**:
 
-- `name`:
+- `discordId`:
     + Tipo: `String`
     + Obrigatório: `True`
     + Descrição:
-        - Referente ao nome do jogador, treinador, usuário que representará o líder
+        - Referente ao id discord do jogador
 
 - `pokemonType`:
     + Tipo: `Enum`
@@ -205,13 +204,13 @@ Exemplo de requisição:
 ```js
 mutation{
   createLeader(input:{
-    name: "Lance"
+    discordId: "<@Username12345>"
     pokemonType: DRAGON
     role: ELITE_FOUR
   }){
     leader{
       id
-      name
+      discordId
       role
       pokemonType
       joinDate
@@ -231,7 +230,7 @@ Exemplo de resposta:
     "createLeader": {
       "leader": {
         "id": "TGVhZGVyVHlwZToy",
-        "name": "Lance",
+        "discordId": " "<@Username12345>"",
         "role": "ELITE_FOUR",
         "pokemonType": "DRAGON",
         "joinDate": "2020-01-25T03:22:05.004096+00:00",
@@ -263,11 +262,11 @@ Registra um treinador cadastrado no sistema em uma liga cadastrada no sistema.
 
 **Inputs**:
 
-- `trainer`:
-    + Tipo: `ID`
+- `discordId`:
+    + Tipo: `String`
     + Obrigatório: `True`
     + Descrição:
-        - ID do treinador a ser registrado. O ID é retornado ao [criar um Treinador](#createTrainer) ou consultar os treinadores cadastrados.
+        - ID discord do usuário que será registrado na liga (Ex: @BeelzeBruno)
 
 - `league`:
     + Tipo: `ID`
@@ -275,14 +274,20 @@ Registra um treinador cadastrado no sistema em uma liga cadastrada no sistema.
     + Descrição:
         - ID da liga em que o treinador será registrado como participante. O ID é retornado ao [criar uma Liga](#createLeague) ou consultar as ligas cadastradas.
 
+- `isTrainer`:
+    + Tipo: `Boolean`
+    + Obrigatório: `True`
+    + Descrição:
+        - Identifica se o usuário a ser registrado será registrado como líder ou como treinador. Em caso deste parâmetro ser `true` o jogador será registrado nesta liga como competidor. Do contrário será registrado como líder baseado em seu `role`.
 
 Exemplo de requisição:
 
 ```js
 mutation{
   leagueRegistration(input:{
-    trainer: "VHJhaW5lclR5cGU6MQ=="
+    discordId: "<@HHAsds7sdmSASAlsd76>"
     league: "TGVhZ3VlVHlwZToy"
+    isTrainer: true
   }){
     registration
   }
@@ -295,7 +300,7 @@ Exemplo de resposta:
 {
   "data": {
     "leagueRegistration": {
-      "registration": "Red registration at Liga 2020 complete!"
+      "registration": "registration at Liga 2020 complete!"
     }
   }
 }
@@ -303,59 +308,8 @@ Exemplo de resposta:
 
 ### Detalhes adicionais
 
-A resposta retorna uma `String` informando que o treinador foi cadastrado na liga fornecida.
+A resposta retorna uma `String` informando que o jogador foi cadastrado na liga fornecida.
 
-<!-- ############################################################################# -->
-<!--                                 Leader Register                                
-<!-- ############################################################################# -->
-
-## leaderRegistration
-
-Registra um líder cadastrado no sistema em uma liga cadastrada no sistema.
-
-**Inputs**:
-
-- `leader`:
-    + Tipo: `ID`
-    + Obrigatório: `True`
-    + Descrição:
-        - ID do líder a ser registrado. O ID é retornado ao [criar um Líder](#createLeader) ou consultar os líderes cadastrados.
-
-- `league`:
-    + Tipo: `ID`
-    + Obrigatório: `True`
-    + Descrição:
-        - ID da liga em que o líder será registrado como participante. O ID é retornado ao [criar uma Liga](#createLeague) ou consultar as ligas cadastradas.
-
-
-Exemplo de requisição:
-
-```js
-mutation{
-  leaderRegistration(input:{
-    league: "TGVhZ3VlVHlwZToy"
-    leader: "TGVhZGVyVHlwZToy"
-  }){
-    response
-  }
-}
-```
-
-Exemplo de resposta:
-
-```json
-{
-  "data": {
-    "leaderRegistration": {
-      "response": "The leader Lance has been registered at league Liga 2020"
-    }
-  }
-}
-```
-
-### Detalhes adicionais
-
-A resposta retorna uma `String` informando que o líder foi cadastrado na liga fornecida. O líder é automaticamente associado à linha da tabela **League** a qual seu papel foi designado. Isto é, se o `role` do líder é GYM_LEADER ele será associado aos `gymleaders` da liga.
 
 <!-- ############################################################################# -->
 <!--                                 Battle Register
